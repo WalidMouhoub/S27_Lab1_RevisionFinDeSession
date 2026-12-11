@@ -120,10 +120,10 @@
   <data name="BackToList" xml:space="preserve">
     <value>Retour à la liste</value>
   </data>
-  <data name="Create" xml:space="preserve">
-    <value>Créer</value>
-  </data>
   <data name="Task" xml:space="preserve">
     <value>Tâche</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Créer</value>
   </data>
 </root>

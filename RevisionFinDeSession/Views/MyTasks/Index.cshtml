@@ -10,18 +10,44 @@
         // #D3D3D3 pour les lignes impaires
         // #E4E4E4 pour les lignes paires
 
+        $(document).ready(function() {
+            $("tbody tr:odd").css("background-color", "#D3D3D3")
+            $("tbody tr:even").css("background-color", "#E4E4E4")
+        });
 
 
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
 
+        $(".complete").click(function(){
+            var bouton = $(this);
+            var id = bouton.attr("taskId");
+
+            $.get("/MyTasks/Complete/" + id, function(data){
+                var date = new Date(data + "T12:00:00");
+                bouton.parent().html("<b>" + date.toLocaleDateString() + "</b>");
+            });
+
+        });
 
 
         // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
         // Note: Il faut également retirer le <tr> de la table
         // Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
 
+        $(".delete").click(function(){
+            var bouton = $(this);
+            var id = bouton.attr("taskId");
+
+            $.get("/MyTasks/Delete/" + id, function(data){
+                bouton.closest("tr").remove()
+
+                $("tbody tr:odd").css("background-color", "#D3D3D3")
+                $("tbody tr:even").css("background-color", "#E4E4E4")
+
+            });
+        });
      
     </script>
 }
@@ -39,6 +65,9 @@
             </th>
             <th>
                 @Locals["IsDone"]
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Project.Name)
             </th>
             <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
             <th>Actions</th>
@@ -62,6 +91,9 @@
                         <button type="button" class="btn btn-primary complete" taskId="@item.Id">@Locals["Complete"]</button>
                     }
 
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Project.Name)
                 </td>
                 <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
                 <td>

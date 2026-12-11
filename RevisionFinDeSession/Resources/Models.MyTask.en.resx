@@ -126,4 +126,13 @@
   <data name="Name" xml:space="preserve">
     <value>Name</value>
   </data>
+  <data name="NameStringLength" xml:space="preserve">
+    <value>{0} must be between {2} and {1} characters.</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="CommentRequired" xml:space="preserve">
+    <value>The {0} field is required.</value>
+  </data>
 </root>
